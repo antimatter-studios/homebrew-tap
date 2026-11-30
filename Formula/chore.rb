@@ -4,28 +4,28 @@
 class Chore < Formula
   desc "Task runner that reads chores.yml and gives tasks real arguments"
   homepage "https://github.com/antimatter-studios/chore"
-  version "0.22.0"
+  version "0.24.0"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/antimatter-studios/chore/releases/download/v#{version}/chore-#{version}-darwin-arm64.tar.gz"
-      sha256 "0751a897b494d01492d3d27729a3c5bb145dee8bea51bfa537a0a2ad6b2b6505"
+      sha256 "b919f84f74ea856483fe1e60186186d2ed79a74095f285fa256d3274bfd43913"
     end
     on_intel do
       url "https://github.com/antimatter-studios/chore/releases/download/v#{version}/chore-#{version}-darwin-x86_64.tar.gz"
-      sha256 "7111b083f266c3c5230eeb2b64aa5933e42d1c5cc04cee35c0450c494281615f"
+      sha256 "169521392dd7160137c77c80ceb2e0908f46279bd0145b615d771ad4da98d284"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/antimatter-studios/chore/releases/download/v#{version}/chore-#{version}-linux-arm64.tar.gz"
-      sha256 "b2537361be3c61efa14d07911c649636bdcb0fda29d89f9444dde11826ba1a38"
+      sha256 "2544e783d26e77372c1dbd534bd9cd4bd0d2d13f2e8f294dc56d629a64b7eb2a"
     end
     on_intel do
       url "https://github.com/antimatter-studios/chore/releases/download/v#{version}/chore-#{version}-linux-x86_64.tar.gz"
-      sha256 "efeb15b466b5458fe86a6297d9855db21d0dd6e79282c23369f538798ede5b5b"
+      sha256 "78fa30f31f8469c479642354dd98f22ae43d09a90ec421aed2d4b824485ee271"
     end
   end
 
