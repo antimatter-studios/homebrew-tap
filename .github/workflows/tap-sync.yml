@@ -1,16 +1,17 @@
 # Pull released artifacts from the projects in projects.json and update the
 # formulae to the latest version of each.
 #
-# PULL model, human-gated:
-#   * Triggered manually (Run workflow) — never by another repo's pipeline.
+# PULL model:
+#   * Every three days on a schedule, and on a release's `fs-release`
+#     repository dispatch; a manual run is for one project.
 #   * Only READS each project's public GitHub Releases (computes the sha256 of
 #     the actual downloaded asset); no source repo can push into this tap.
 #   * Updates every platform a formula declares (darwin/linux × arm64/x86_64),
 #     skipping the ones it does not.
-#   * Writes the version + checksum changes to a BRANCH and stops. It does not
-#     open the pull request, does not merge, and does not approve. You open the
-#     PR from your own machine and squash-merge it — nothing reaches
-#     `brew install` users without a person doing both.
+#   * Writes the version + checksum changes to a branch. A scheduled or
+#     dispatched run opens the pull request and arms its merge; a manual run
+#     stops at the branch, so a person still reviews what `brew install`
+#     fetches.
 #
 # ADDING A PROJECT. Its releases must attach one tarball per platform, named
 # as its projects.json `asset` template says, holding the binaries at the top
@@ -35,9 +36,8 @@
 # on the sync's branch. It checks every asset's sha256 against the formula,
 # and that the project's own release workflow attested building it.
 #
-# No secrets required: pushing an unprotected branch is within the default
-# token's `contents: write`. Opening a PR is the step a human does, so no token
-# here can propose a change to what brew installs.
+# No secrets required: pushing an unprotected branch and opening a PR are both
+# within the default token's `contents: write` and `pull-requests: write`.
 name: Sync formulae from releases
 
 on:
@@ -47,9 +47,19 @@ on:
         description: 'Project to sync ("all" or a single name from projects.json)'
         required: false
         default: 'all'
+  # Every three days, so a release reaches brew without anyone running this by
+  # hand. A repository_dispatch is the release's own notice, so the tap catches
+  # it at once; the schedule is the fallback when a release does not send one.
+  schedule:
+    - cron: '0 6 */3 * *'
+  repository_dispatch:
+    types: [fs-release]
 
 permissions:
   contents: write
+  # A scheduled or dispatched run opens the formula pull request itself and arms
+  # its merge; a manual run still only pushes a branch for a person to review.
+  pull-requests: write
 
 jobs:
   sync:
@@ -63,7 +73,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          select="${{ github.event.inputs.project }}"
+          select="${{ github.event.inputs.project || 'all' }}"
           summary=""
 
           for name in $(jq -r 'keys[]' projects.json); do
@@ -172,16 +182,17 @@ jobs:
             echo "SUMMARY_EOF"
           } >> "$GITHUB_OUTPUT"
 
-      # This workflow pushes a branch and stops there. It does NOT open the pull
-      # request, deliberately: nothing automated should be able to propose a change to
-      # what `brew install` fetches. A person opens the PR from their own machine, which
-      # is also the last point at which the diff is looked at by someone.
+      # A scheduled or dispatched run opens the pull request and arms its
+      # merge; a manual run pushes a branch and stops. `main` still requires a
+      # review, so nothing reaches `brew install` without that approval.
       #
-      # It therefore needs no PAT — the default token can push an unprotected branch.
-      - name: Push the changes to a branch
+      # It therefore needs no PAT — the default token can push an unprotected
+      # branch and open a pull request.
+      - name: Push the changes and publish them
         if: steps.sync.outputs.changed == 'true'
         env:
           SUMMARY: ${{ steps.sync.outputs.summary }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -190,7 +201,32 @@ jobs:
           git switch -c "$branch"
           git add Formula/ Casks/ versions.lock
           git commit -m "Sync formulae from upstream releases"
+
+          # Every release's tarball is checked against its attestation, not
+          # just its checksum, before the formula can reach a user.
+          for f in $(git diff --name-only HEAD~1 -- Formula Casks); do
+            [ -f "$f" ] || continue
+            name=$(basename "$f" .rb)
+            version=$(grep -m1 '^  version "' "$f" | sed 's/.*"\(.*\)"/\1/')
+            if jq -e --arg n "$name" 'has($n)' projects.json >/dev/null; then
+              .github/scripts/verify-release.sh "$name" "$version"
+            fi
+          done
+
           git push -u origin "$branch"
+
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+            gh pr create --repo "${{ github.repository }}" --base main --head "$branch" \
+              --title "Sync formulae from upstream releases" --body "$SUMMARY"
+            gh pr merge --repo "${{ github.repository }}" "$branch" --auto --squash
+            {
+              echo "### Pull request opened and armed: \`${branch}\`"
+              echo
+              printf '%s\n' "$SUMMARY"
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "Opened and armed the pull request for ${branch}."
+            exit 0
+          fi
 
           {
             echo "### Branch pushed: \`${branch}\`"
@@ -210,4 +246,4 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-          echo "Pushed ${branch}. Open the PR yourself; this workflow will not."
+          echo "Pushed ${branch}. Open the PR yourself; this manual run will not."
