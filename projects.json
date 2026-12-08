@@ -208,6 +208,16 @@
       "linux-x86_64"
     ]
   },
+  "rust-fs-exfat": {
+    "repo": "antimatter-studios/rust-fs-exfat",
+    "tag_prefix": "v",
+    "formula": "Formula/rust-fs-exfat.rb",
+    "asset": "rust-fs-exfat-{version}-{platform}.tar.gz",
+    "platforms": [
+      "darwin-arm64",
+      "linux-x86_64"
+    ]
+  },
   "rust-img-vhdx": {
     "repo": "antimatter-studios/rust-img-vhdx",
     "tag_prefix": "v",
