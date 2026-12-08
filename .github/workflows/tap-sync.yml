@@ -47,11 +47,11 @@ on:
         description: 'Project to sync ("all" or a single name from projects.json)'
         required: false
         default: 'all'
-  # Every three days, so a release reaches brew without anyone running this by
+  # Every day, so a release reaches brew within a day without anyone running this
   # hand. A repository_dispatch is the release's own notice, so the tap catches
   # it at once; the schedule is the fallback when a release does not send one.
   schedule:
-    - cron: '0 6 */3 * *'
+    - cron: '0 6 * * *'
   repository_dispatch:
     types: [fs-release]
 
