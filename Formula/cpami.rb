@@ -38,11 +38,12 @@ class Cpami < Formula
 
   def caveats
     <<~EOS
-      cpami needs the gateway's management key. Put it in the config file with an
-      editor (not `cpami config set`, which shows it in the process list):
+      cpami needs your gateway's URL and its management key:
 
-        cpami config path      # where the file is
-        cpami config list      # what cpami sees; the key shows as "set"
+        cpami config set gateway-url https://your-gateway.example
+        cpami config path      # then put "management-key" in this file with an editor;
+                               # `config set` would show it in the process list
+        cpami config get       # every setting, its default and what it is for
         cpami health           # checks the key against the gateway
 
       Setup on every platform: https://github.com/antimatter-studios/cpami/blob/main/docs/install.md
