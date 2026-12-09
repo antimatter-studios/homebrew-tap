@@ -23,5 +23,5 @@
   "rust-fs-erofs": "0.4.0",
   "rust-img-vhdx": "0.6.0",
   "rust-lzo1x": "0.4.0",
-  "cpami": "0.1.4"
+  "cpami": "0.1.5"
 }
