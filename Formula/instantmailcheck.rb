@@ -21,28 +21,28 @@ class Instantmailcheck < Formula
   # generated file carried was 89.
   desc "Mail server diagnostics — DNS, SMTP, IMAP, POP3, TLS, DKIM/SPF/DMARC, MTA-STS"
   homepage "https://github.com/rest-mail/instantmailcheck"
-  version "0.1.0"
+  version "0.1.2"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/rest-mail/instantmailcheck/releases/download/v#{version}/instantmailcheck_#{version}_darwin_arm64.tar.gz"
-      sha256 "5d65ae99b16e7ee448862afb395bdddad9cf26185e3d8b6b5ac68bc39be63e18"
+      sha256 "b802707646fffa78afc3f365f837d18a04617420b3e37de076930d9aca089785"
     end
     on_intel do
       url "https://github.com/rest-mail/instantmailcheck/releases/download/v#{version}/instantmailcheck_#{version}_darwin_amd64.tar.gz"
-      sha256 "751100c53eccae4c028ef1a8df3d5a2e8001e453540d69f6115b16bf7a03ac31"
+      sha256 "15051fc3e303538ceab0fd81edb79b6f62bbb887248fa361e8b5993ba051ef5f"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/rest-mail/instantmailcheck/releases/download/v#{version}/instantmailcheck_#{version}_linux_arm64.tar.gz"
-      sha256 "c9dac8a02dd6c97df5289f2be163d8b2c6647e0b4fb006d5f6599fadb25fac29"
+      sha256 "e94dbec60669f1462d1f8316c929af39be2ef465e941cfb0392f1a76627c7e45"
     end
     on_intel do
       url "https://github.com/rest-mail/instantmailcheck/releases/download/v#{version}/instantmailcheck_#{version}_linux_amd64.tar.gz"
-      sha256 "f12d2ebb49b6de31ae2fda88afd027e8fda13a1ef1d4aa31d64f503967b2259c"
+      sha256 "34d45c1835d77c03db1f5503295e80f17b2d8b5dba498bc1db2272a32a5e81d0"
     end
   end
 

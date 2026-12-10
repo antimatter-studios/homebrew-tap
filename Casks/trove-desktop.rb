@@ -1,6 +1,6 @@
 cask "trove-desktop" do
-  version "0.26.1"
-  sha256 "03dffa6c5440c9ea6141ee3da9fe562879a179f72066563d23aede8d6f2432a9"
+  version "0.27.1"
+  sha256 "5ac73b44cff5298823e56cde46c5c6d87c4eea1fc8b816f0fc7c2e320e1ab624"
 
   url "https://github.com/antimatter-studios/trove/releases/download/v#{version}/Trove_#{version}_universal.dmg"
   # The cask is called trove-desktop so it installs separately from the

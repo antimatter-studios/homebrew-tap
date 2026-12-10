@@ -4,28 +4,28 @@
 class TroveCli < Formula
   desc "KeePassXC-compatible secrets CLI (trove) + daemon (troved)"
   homepage "https://github.com/antimatter-studios/trove"
-  version "0.27.0"
+  version "0.27.1"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_arm do
       url "https://github.com/antimatter-studios/trove/releases/download/v#{version}/trove-#{version}-darwin-arm64.tar.gz"
-      sha256 "8c55854e2e77ca507178f863b13a15b6655fd0d69276cad5cea499ff8eadd91e"
+      sha256 "22826614f17a5b32d886d4cd6aece4a31ad2c2810dda4e4e253550e2d6f34267"
     end
     on_intel do
       url "https://github.com/antimatter-studios/trove/releases/download/v#{version}/trove-#{version}-darwin-x86_64.tar.gz"
-      sha256 "bf8ff9776b64032c38dbda6153ab60c06ef110afff3e6a2b6e68eb49324891e3"
+      sha256 "93e668b30e4b50cf43e5ee09a234d637175d16aa7f2019f84fec1a530c16101d"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/antimatter-studios/trove/releases/download/v#{version}/trove-#{version}-linux-arm64.tar.gz"
-      sha256 "6abd1bc997a25dca183a580d6478cfff9085f7f0c505eb915e5867f09331d99a"
+      sha256 "6eacaebbb19e567ef4b4f32107b0c6c916a00358425254151cd4e4c23d7611bb"
     end
     on_intel do
       url "https://github.com/antimatter-studios/trove/releases/download/v#{version}/trove-#{version}-linux-x86_64.tar.gz"
-      sha256 "9f5df1ae327fa048229af5c42839944d7ee1331512e50cefa6cf94ce6fae7446"
+      sha256 "f57747a355b1c453dc2d9803e942aab0977d2616606811f80c26f9e77ea82510"
     end
   end
 
