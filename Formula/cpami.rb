@@ -7,28 +7,28 @@
 class Cpami < Formula
   desc "One list of agent accounts behind the CLIProxyAPI gateway, and which to use now"
   homepage "https://github.com/antimatter-studios/cpami"
-  version "0.1.6"
+  version "0.1.7"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/antimatter-studios/cpami/releases/download/v#{version}/cpami_#{version}_darwin_arm64.tar.gz"
-      sha256 "a17ec4e00484dc876b6ab89c4d3fa634f05855d79e1b987dd70e015074ee8dc4"
+      sha256 "5f9d2beb1b01e9067e6bcd383b831765dbb97fd4ac165c2550ed52c52e96d16f"
     end
     on_intel do
       url "https://github.com/antimatter-studios/cpami/releases/download/v#{version}/cpami_#{version}_darwin_amd64.tar.gz"
-      sha256 "51b07bbdaabe2157d9fe0e7dd995e324afa3239b129c353702de77def148b2b2"
+      sha256 "866fc6ffb30800b7acc2a022a023e8763bd78736fb0138262a41e918249cf003"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/antimatter-studios/cpami/releases/download/v#{version}/cpami_#{version}_linux_arm64.tar.gz"
-      sha256 "d757cb6d82e0982f72b2e6baa0543cf1f8700a0f3eb3cff50bae997826ed34d2"
+      sha256 "abc9477eb6bba6c70b85fc88910feca124696cd9f5c2b901d80d1d8f2eb45965"
     end
     on_intel do
       url "https://github.com/antimatter-studios/cpami/releases/download/v#{version}/cpami_#{version}_linux_amd64.tar.gz"
-      sha256 "5cc52daa9b99461606970667b30dd7e33eda8ac56c0978e55dcf645c702b6a44"
+      sha256 "5e0d8019afff581f7a2118801b021d5fe476d751622a1d8e44cbf94e0831832c"
     end
   end
 
