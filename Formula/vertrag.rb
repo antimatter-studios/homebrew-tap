@@ -6,28 +6,28 @@
 class Vertrag < Formula
   desc "Contract-test an HTTP API against its OpenAPI description"
   homepage "https://github.com/antimatter-studios/vertrag"
-  version "0.27.0"
+  version "0.47.1"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/antimatter-studios/vertrag/releases/download/v#{version}/vertrag-#{version}-darwin-arm64.tar.gz"
-      sha256 "c4e95a4fb28b9696b1e9b395c303b16a79d41d706775b4f288a8a6d141ece447"
+      sha256 "ca05728238a2b8f8183d5653ad35f80c5e55ebd9088761f24ba68a582495bd17"
     end
     on_intel do
       url "https://github.com/antimatter-studios/vertrag/releases/download/v#{version}/vertrag-#{version}-darwin-x86_64.tar.gz"
-      sha256 "01926d64dffe76640415f15eba13849d0cf0a5d7f5899178c8ba9e2966afe811"
+      sha256 "12d460308b7fc55e14434588f07007bab43a49a9c545d45e776a2439eae11b0a"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/antimatter-studios/vertrag/releases/download/v#{version}/vertrag-#{version}-linux-arm64.tar.gz"
-      sha256 "c8838a1c5649c13217f552e1bafaf0ce3f2daae4b6d33542c72729d5c2472a3f"
+      sha256 "400db3806e76cbe9407596588637a91b20ede2e866e9838e466af0c710c0beb5"
     end
     on_intel do
       url "https://github.com/antimatter-studios/vertrag/releases/download/v#{version}/vertrag-#{version}-linux-x86_64.tar.gz"
-      sha256 "7e9af304768f82cce9b62369d017a92f5c0bfeb9697a4e7a18386342c6876f49"
+      sha256 "e139e98ebe2cb058f6437a8f7dac1872c6bb21505c1e43b3b817fb368541032c"
     end
   end
 

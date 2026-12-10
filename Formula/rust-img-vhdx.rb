@@ -5,20 +5,20 @@
 class RustImgVhdx < Formula
   desc "Pure-Rust VHDX disk image tools"
   homepage "https://github.com/antimatter-studios/rust-img-vhdx"
-  version "0.6.0"
+  version "0.6.1"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/antimatter-studios/rust-img-vhdx/releases/download/v#{version}/rust-img-vhdx-#{version}-darwin-arm64.tar.gz"
-      sha256 "5b3cb44e96452a03dda1a9936caf91d1730e21a2b58943f468465272c1c4e6bf"
+      sha256 "1706fd19e9768342abef4ec07c4928dd409afa3b7d1162a5c0667be00ced682f"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/antimatter-studios/rust-img-vhdx/releases/download/v#{version}/rust-img-vhdx-#{version}-linux-x86_64.tar.gz"
-      sha256 "880d91898fa4dd28608e07e385e65f7fac4fd09aa1c227d6ff98f9da9ea3a61f"
+      sha256 "d802e8fb71789a8f6509318898f0998eead67922e57586e1e086814160b08dcb"
     end
   end
 

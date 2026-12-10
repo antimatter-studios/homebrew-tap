@@ -5,20 +5,20 @@
 class RustFsXfs < Formula
   desc "Pure-Rust XFS filesystem tools"
   homepage "https://github.com/antimatter-studios/rust-fs-xfs"
-  version "0.12.1"
+  version "0.14.2"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/antimatter-studios/rust-fs-xfs/releases/download/v#{version}/rust-fs-xfs-#{version}-darwin-arm64.tar.gz"
-      sha256 "7c8f53af41a9a72f5a7d43d82a63acfcbbb911221a6a4aa058879559f27df705"
+      sha256 "8f463a7db3e0797ed6259050e8927d34033c13898290cc87657daf90f9c76682"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/antimatter-studios/rust-fs-xfs/releases/download/v#{version}/rust-fs-xfs-#{version}-linux-x86_64.tar.gz"
-      sha256 "2cbc13b3a98eafbafb4f71b7324db3148d0128261728a00169fea4ff9faed727"
+      sha256 "8e785cfccfb955ab414a593092a657b94204ec4d514cf74f4755557892069a51"
     end
   end
 
