@@ -5,20 +5,20 @@
 class RustImgVmdk < Formula
   desc "Pure-Rust VMDK disk image tools"
   homepage "https://github.com/antimatter-studios/rust-img-vmdk"
-  version "0.5.1"
+  version "0.6.0"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/antimatter-studios/rust-img-vmdk/releases/download/v#{version}/rust-img-vmdk-#{version}-darwin-arm64.tar.gz"
-      sha256 "87e0bb06a445fe8abede70845eeee6a297a64c76f8066000a024ced3ad5ab7b1"
+      sha256 "0e773ce294c9c48d475465f03036cf1508fe1fbd257d79af3ed8e96476ed8b93"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/antimatter-studios/rust-img-vmdk/releases/download/v#{version}/rust-img-vmdk-#{version}-linux-x86_64.tar.gz"
-      sha256 "f4efa45db0988dee0f3cf2a7bd2ca84f4548ba3454d3d1815b345546a6b033a4"
+      sha256 "55e85b1cd5f4a5ee02980d47c95524229ee8674db0855583d21e74004c76fc2a"
     end
   end
 

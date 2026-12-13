@@ -5,20 +5,20 @@
 class RustImgQcow2 < Formula
   desc "Pure-Rust QCOW2 disk image tools"
   homepage "https://github.com/antimatter-studios/rust-img-qcow2"
-  version "0.6.1"
+  version "0.7.0"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/antimatter-studios/rust-img-qcow2/releases/download/v#{version}/rust-img-qcow2-#{version}-darwin-arm64.tar.gz"
-      sha256 "b49d357e7d9936c00ef85faced1dc2848bb21ea6b337d4ee92cc8d51b5fb2514"
+      sha256 "7c92980c0a4cc44951ab5d759df43adf350ff2ce7ec6ab44784d22ff36103653"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/antimatter-studios/rust-img-qcow2/releases/download/v#{version}/rust-img-qcow2-#{version}-linux-x86_64.tar.gz"
-      sha256 "ae3c3c7b43160bf6c8afa181259849ab95e48cf0da333b7b294c2f9dda8955ca"
+      sha256 "f8039433bceafe1dd83323f39733e5d4628fd92117d657abc114dd1b6a5315dd"
     end
   end
 
