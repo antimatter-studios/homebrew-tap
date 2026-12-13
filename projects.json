@@ -249,5 +249,14 @@
       "linux_amd64",
       "linux_arm64"
     ]
+  },
+  "agent-tv-brain": {
+    "repo": "antimatter-studios/homebrew-tap",
+    "tag_prefix": "agent-tv-brain-v",
+    "formula": "Casks/agent-tv-brain.rb",
+    "asset": "AgentTVBrain-{version}-darwin-arm64.zip",
+    "platforms": [
+      "darwin-arm64"
+    ]
   }
 }
