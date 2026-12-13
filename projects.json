@@ -249,5 +249,14 @@
       "linux_amd64",
       "linux_arm64"
     ]
+  },
+  "homelab-brain": {
+    "repo": "antimatter-studios/homebrew-tap",
+    "tag_prefix": "homelab-brain-v",
+    "formula": "Casks/homelab-brain.rb",
+    "asset": "HomelabBrain-{version}-darwin-arm64.zip",
+    "platforms": [
+      "darwin-arm64"
+    ]
   }
 }
