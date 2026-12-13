@@ -1,4 +1,4 @@
-# agent-tv-brain — the household brain in the menu bar.
+# homelab-brain — the household brain in the menu bar.
 #
 # version and sha256 are owned by tap-sync, which reads projects.json, downloads the
 # declared asset from the release and computes the digest itself. Do not edit them by
@@ -11,7 +11,7 @@ cask "homelab-brain" do
   sha256 "7da71c71332b0a01768bc3c9cee979892382aa6c625a43a58a382c2573328a32"
 
   url "https://github.com/antimatter-studios/homebrew-tap/releases/download/homelab-brain-v#{version}/HomelabBrain-#{version}-darwin-arm64.zip"
-  name "Agent TV Brain"
+  name "Homelab Brain"
   desc "Menu bar app for the household brain dashboard"
   homepage "https://github.com/antimatter-studios/homebrew-tap"
 
@@ -24,17 +24,17 @@ cask "homelab-brain" do
   depends_on arch: :arm64
   depends_on macos: :ventura
 
-  app "Agent TV Brain.app"
+  app "Homelab Brain.app"
 
-  uninstall quit: "com.antimatterstudios.agenttv.brain",
-            launchctl: "com.antimatterstudios.agenttv.brain"
+  uninstall launchctl: "com.antimatterstudios.homelab.brain",
+            quit:      "com.antimatterstudios.homelab.brain"
 
   zap trash: [
-    "~/Library/Application Support/com.antimatterstudios.agenttv.brain",
-    "~/Library/Caches/com.antimatterstudios.agenttv.brain",
-    "~/Library/HTTPStorages/com.antimatterstudios.agenttv.brain",
-    "~/Library/LaunchAgents/com.antimatterstudios.agenttv.brain.plist",
-    "~/Library/Preferences/com.antimatterstudios.agenttv.brain.plist",
-    "~/Library/WebKit/com.antimatterstudios.agenttv.brain",
+    "~/Library/Application Support/com.antimatterstudios.homelab.brain",
+    "~/Library/Caches/com.antimatterstudios.homelab.brain",
+    "~/Library/HTTPStorages/com.antimatterstudios.homelab.brain",
+    "~/Library/LaunchAgents/com.antimatterstudios.homelab.brain.plist",
+    "~/Library/Preferences/com.antimatterstudios.homelab.brain.plist",
+    "~/Library/WebKit/com.antimatterstudios.homelab.brain",
   ]
 end
