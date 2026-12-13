@@ -6,11 +6,11 @@
 #
 # Built from the agent-tv repository's desktop/ folder, signed with the christhomas
 # Developer ID and notarized on every release. Apple Silicon only.
-cask "agent-tv-brain" do
-  version "0.1.0"
-  sha256 "7e461e85a5612a2ba6cc1efc929f606d2711863c21d5f49e8b9ac2cc507a9abb"
+cask "homelab-brain" do
+  version "0.2.0"
+  sha256 "7da71c71332b0a01768bc3c9cee979892382aa6c625a43a58a382c2573328a32"
 
-  url "https://github.com/antimatter-studios/homebrew-tap/releases/download/agent-tv-brain-v#{version}/AgentTVBrain-#{version}-darwin-arm64.zip"
+  url "https://github.com/antimatter-studios/homebrew-tap/releases/download/homelab-brain-v#{version}/HomelabBrain-#{version}-darwin-arm64.zip"
   name "Agent TV Brain"
   desc "Menu bar app for the household brain dashboard"
   homepage "https://github.com/antimatter-studios/homebrew-tap"
@@ -18,7 +18,7 @@ cask "agent-tv-brain" do
   livecheck do
     url :url
     strategy :github_latest
-    regex(/agent-tv-brain-v?(\d+(?:\.\d+)+)/i)
+    regex(/homelab-brain-v?(\d+(?:\.\d+)+)/i)
   end
 
   depends_on arch: :arm64
