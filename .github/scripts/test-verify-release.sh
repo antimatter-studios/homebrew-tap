@@ -143,5 +143,22 @@ else
     ok "an attestation from another repository is refused"
 fi
 
+# A project's release stream may have its own exact workflow. Once set,
+# default signers must not be used as a fallback for that project.
+custom="$repo/.github/workflows/release-blk-probe.yml"
+jq --arg workflow 'release-blk-probe.yml' \
+    '.["example-tool"].release_workflow = $workflow' "$tap/projects.json" > "$sandbox/projects.json"
+mv "$sandbox/projects.json" "$tap/projects.json"
+if run "$repo" "$custom"; then
+    ok "the project's declared release workflow is accepted"
+else
+    fail "the project's declared release workflow was refused:"; cat "$sandbox/out" >&2
+fi
+if run "$repo" "$own"; then
+    fail "a default signer was accepted for a project with an exact workflow"
+else
+    ok "a default signer is refused for a project with an exact workflow"
+fi
+
 [ "$fails" -eq 0 ] && echo "test-verify-release.sh: all checks passed"
 exit $(( fails > 0 ))
