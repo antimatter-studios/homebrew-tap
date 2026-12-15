@@ -2,30 +2,30 @@
 # frozen_string_literal: true
 
 class Restmail < Formula
-  desc "Claim and run a rest-mail server over its public API"
+  desc "Manage a rest-mail server through its public API"
   homepage "https://github.com/rest-mail/rest-mail-server"
-  version "0.5.0"
+  version "0.28.1"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/rest-mail/rest-mail-server/releases/download/v#{version}/restmail_#{version}_darwin_arm64.tar.gz"
-      sha256 "4c357a9334ee1bc8c4041d717df930812bbd2ceb0e9c7111c54a3ed29e2da28b"
+      sha256 "66ee2dfe9a569e9a3a9a0144647cbd1db0e0b2a8dbabb34cae7aee20b9100cf9"
     end
     on_intel do
       url "https://github.com/rest-mail/rest-mail-server/releases/download/v#{version}/restmail_#{version}_darwin_amd64.tar.gz"
-      sha256 "f5d690bf9f7e8c7bd273592df25419a55c09e2561f0ae08e07f5aea8cfe92f04"
+      sha256 "e33b7492a9d4e09d8e24c82b46648b9ab0a572f6a5fcaef2ec829af95b016a10"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/rest-mail/rest-mail-server/releases/download/v#{version}/restmail_#{version}_linux_arm64.tar.gz"
-      sha256 "8f89168f194546bd4e27d1a27a9ed98bdd6de5bbf9fb4ad7c9d08e3008c596b8"
+      sha256 "463f30523eb8aee531b5d266b944385153945b6725d2e224d6047d1f780ccdac"
     end
     on_intel do
       url "https://github.com/rest-mail/rest-mail-server/releases/download/v#{version}/restmail_#{version}_linux_amd64.tar.gz"
-      sha256 "b9d23d0f2bb331043b9a2032d1c45d234648a3a016d6d89479028f5acfda5e15"
+      sha256 "e7ca6139d39cf7cb269cd59dc016aa00532ca323e7af3bc6e666872b840a6a8f"
     end
   end
 
@@ -41,9 +41,7 @@ class Restmail < Formula
 
         restmail status --server https://mail.example.com
 
-      says whether anyone has claimed it yet, and if not, how to. A server
-      nobody has claimed prints a setup code at every start, with a QR code of
-      a link that claims it, so you can also scan it with a phone.
+      shows whether the server responds and which version it runs.
 
       Release notes: https://github.com/rest-mail/rest-mail-server/releases/tag/v#{version}
     EOS
@@ -52,18 +50,16 @@ class Restmail < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/restmail version")
 
-    # The link a setup code becomes, built without reaching any server: proves
-    # the binary parses its flags and produces what the app opens, rather than
-    # merely starting.
-    link = shell_output("#{bin}/restmail setup --server https://mail.example.com " \
-                        "--code ABCD-EFGH-JKMN-PQRS-TVWX-YZ01 --json --show-secret")
+    command = "#{bin}/restmail sign-in-link --server https://mail.example.com " \
+              "--address admin@example.com --json"
+    password = "formula-test-password"
+    link = pipe_output("#{command} --show-secret", password, 0)
     assert_match "rest-mail.com/setup#", link
-    assert_match "ABCD-EFGH-JKMN-PQRS-TVWX-YZ01", link
+    assert_match password, link
 
-    # A secret is withheld unless it is asked for.
-    quiet = shell_output("#{bin}/restmail setup --server https://mail.example.com " \
-                         "--code ABCD-EFGH-JKMN-PQRS-TVWX-YZ01 --json")
-    refute_match "ABCD-EFGH-JKMN-PQRS-TVWX-YZ01", quiet
+    quiet = pipe_output(command, password, 0)
+    assert_match '"link_redacted":true', quiet
+    refute_match password, quiet
 
     # An unknown command is refused by name, rather than opening the console.
     assert_match "there is no \"nope\" command", shell_output("#{bin}/restmail nope 2>&1", 2)

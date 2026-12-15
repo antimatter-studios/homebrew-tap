@@ -269,6 +269,7 @@
       "darwin_arm64",
       "linux_amd64",
       "linux_arm64"
-    ]
+    ],
+    "release_workflow": "release-cli.yml"
   }
 }
