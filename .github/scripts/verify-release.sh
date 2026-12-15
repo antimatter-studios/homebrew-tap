@@ -16,7 +16,9 @@
 # SIGNERS is the project's own .github/workflows/release.yml, or the shared
 # reusable workflow rust-fs-core/.github/workflows/release-cli.yml: when a
 # called workflow does the attesting, it is the one recorded as the signer.
-# Any other signer is refused.
+# A project with a separate release stream can name its workflow filename
+# in projects.json. Only that workflow in the project's repository is accepted
+# for its releases.
 #
 # The formula must already declare <version>: run this on the sync's branch.
 # A release made before its project attested its builds has no attestation
@@ -48,6 +50,15 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 tag="${prefix}${version}"
 shared_signer="antimatter-studios/rust-fs-core/.github/workflows/release-cli.yml"
+signers=("$repo/.github/workflows/release.yml" "$shared_signer")
+release_workflow="$(field release_workflow)"
+if [ -n "$release_workflow" ]; then
+    if [[ ! "$release_workflow" =~ ^[a-zA-Z0-9_-]+[.]ya?ml$ ]]; then
+        echo "verify-release: invalid release workflow filename for $project" >&2
+        exit 1
+    fi
+    signers=("$repo/.github/workflows/$release_workflow")
+fi
 fails=0
 checked=0
 
@@ -90,7 +101,6 @@ PY
         echo "  ok  $asset sha256 matches $formula"
     fi
 
-    signers=("$repo/.github/workflows/release.yml" "$shared_signer")
     signed_by=""
     : > "$work/attest.err"
     for signer in "${signers[@]}"; do

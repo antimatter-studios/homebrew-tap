@@ -228,6 +228,17 @@
       "linux-x86_64"
     ]
   },
+  "rust-blk-probe": {
+    "repo": "antimatter-studios/rust-disk-partitions",
+    "tag_prefix": "blk-probe-v",
+    "formula": "Formula/rust-blk-probe.rb",
+    "asset": "rust-blk-probe-{version}-{platform}.tar.gz",
+    "platforms": [
+      "darwin-arm64",
+      "linux-x86_64"
+    ],
+    "release_workflow": "release-blk-probe.yml"
+  },
   "rust-lzo1x": {
     "repo": "antimatter-studios/rust-lzo1x",
     "tag_prefix": "v",
