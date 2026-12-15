@@ -138,6 +138,16 @@
       "linux-x86_64"
     ]
   },
+  "rust-fs-bcachefs": {
+    "repo": "antimatter-studios/rust-fs-bcachefs",
+    "tag_prefix": "v",
+    "formula": "Formula/rust-fs-bcachefs.rb",
+    "asset": "rust-fs-bcachefs-{version}-{platform}.tar.gz",
+    "platforms": [
+      "darwin-arm64",
+      "linux-x86_64"
+    ]
+  },
   "rust-fs-btrfs": {
     "repo": "antimatter-studios/rust-fs-btrfs",
     "tag_prefix": "v",
