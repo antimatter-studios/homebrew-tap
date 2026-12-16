@@ -8,7 +8,7 @@
   "instantmailcheck": "0.1.2",
   "pullbar": "0.4.3",
   "qemu": "10.2.2",
-  "rust-fs-btrfs": "0.10.2",
+  "rust-fs-btrfs": "0.11.0",
   "rust-fs-erofs": "0.7.0",
   "rust-fs-ext4": "0.8.0",
   "rust-fs-ntfs": "0.10.2",
