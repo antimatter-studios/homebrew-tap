@@ -10,7 +10,7 @@
   "qemu": "10.2.2",
   "rust-fs-btrfs": "0.10.2",
   "rust-fs-erofs": "0.7.0",
-  "rust-fs-ext4": "0.8.0",
+  "rust-fs-ext4": "0.9.0",
   "rust-fs-ntfs": "0.10.2",
   "rust-fs-squashfs": "0.5.0",
   "rust-fs-xfs": "0.14.2",
