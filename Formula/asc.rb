@@ -7,28 +7,28 @@
 class Asc < Formula
   desc "Declarative, reviewable App Store Connect configuration CLI"
   homepage "https://github.com/antimatter-studios/app-store-connect"
-  version "0.3.0"
+  version "0.4.0"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/antimatter-studios/app-store-connect/releases/download/v#{version}/asc_#{version}_darwin_arm64.tar.gz"
-      sha256 "ee028a8d3316de283251c9b7f2c7a34c616b3a2576c0c9b028c8d2e01b64f4b5"
+      sha256 "5d458b39a8a153873b54259b49c0e156a1041c29350c467df8dd018c057d9333"
     end
     on_intel do
       url "https://github.com/antimatter-studios/app-store-connect/releases/download/v#{version}/asc_#{version}_darwin_amd64.tar.gz"
-      sha256 "d52e9d24ba99af1d98108e83538da774ccbcdd4828273231072480115af79929"
+      sha256 "9bbc8f69d11b78024eacb69c43a91ffac2651ab896d916ae46ccc7571889e319"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/antimatter-studios/app-store-connect/releases/download/v#{version}/asc_#{version}_linux_arm64.tar.gz"
-      sha256 "45dd60bfdb3ebe6c9a84ebab2966157594953d49128d2394012b4ee2cfee4f9b"
+      sha256 "b9785a510f232cc8b6b3f8886f26344a9d3e79eb3d612f957a41ca0918642536"
     end
     on_intel do
       url "https://github.com/antimatter-studios/app-store-connect/releases/download/v#{version}/asc_#{version}_linux_amd64.tar.gz"
-      sha256 "73e4b876a379b877299ced040158e34ce2b016f30e0970915ed2db679492f76a"
+      sha256 "ca44f6befceaaac8762467f41b1b17b0c52e3bce00422e7e46013568d4e71a7e"
     end
   end
 
