@@ -5,20 +5,20 @@
 class RustFsSquashfs < Formula
   desc "Pure-Rust SquashFS filesystem tools"
   homepage "https://github.com/antimatter-studios/rust-fs-squashfs"
-  version "0.5.0"
+  version "0.6.0"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/antimatter-studios/rust-fs-squashfs/releases/download/v#{version}/rust-fs-squashfs-#{version}-darwin-arm64.tar.gz"
-      sha256 "a0217f03d3c726a6a5179de443385bfce3ef5622aee6f982aae115e7f21bc3f5"
+      sha256 "c239516f07498feec119601e981355ab065055d99312d268e1bb7a4aea8c0772"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/antimatter-studios/rust-fs-squashfs/releases/download/v#{version}/rust-fs-squashfs-#{version}-linux-x86_64.tar.gz"
-      sha256 "872c24c32968dd1f54dd1a92b6862f3139ae71fe1e9a7633bf4eb8a62fd1e53a"
+      sha256 "11fb9ef6712a0ef0dba6a55029b9ce24c93d48d6315492814a5b005b083fcfde"
     end
   end
 
