@@ -5,20 +5,20 @@
 class RustFsNtfs < Formula
   desc "Pure-Rust NTFS filesystem tools"
   homepage "https://github.com/antimatter-studios/rust-fs-ntfs"
-  version "0.10.2"
+  version "0.12.0"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/antimatter-studios/rust-fs-ntfs/releases/download/v#{version}/rust-fs-ntfs-#{version}-darwin-arm64.tar.gz"
-      sha256 "714acb5942bb0a1e8cb615a0a67cd362196e0405882f66b6e496bd302394d949"
+      sha256 "8faea32d08dccc7044bede22b64fc9557130b2fdd5a80962cbc9df1aa557a3e2"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/antimatter-studios/rust-fs-ntfs/releases/download/v#{version}/rust-fs-ntfs-#{version}-linux-x86_64.tar.gz"
-      sha256 "da68b080e253f5c24b4431c3e74563a6b2aaff23ed5738232b7f7ccc42617c05"
+      sha256 "4e3aebdb5c257870bca3a603a24cf10d584eaf8d4eaead35550c028fb40859c8"
     end
   end
 
