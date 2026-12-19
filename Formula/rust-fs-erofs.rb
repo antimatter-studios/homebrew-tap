@@ -5,20 +5,20 @@
 class RustFsErofs < Formula
   desc "Pure-Rust EROFS filesystem tools"
   homepage "https://github.com/antimatter-studios/rust-fs-erofs"
-  version "0.8.0"
+  version "0.9.0"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/antimatter-studios/rust-fs-erofs/releases/download/v#{version}/rust-fs-erofs-#{version}-darwin-arm64.tar.gz"
-      sha256 "ca6f7b0d70c40c5f79bcee79c7830a40b14ec942615d96255f566d387066605b"
+      sha256 "ea34bd7d7fb638e2c1758495ec42ee536c7f51d68cbc9cc5ad9f2be6ac28bc48"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/antimatter-studios/rust-fs-erofs/releases/download/v#{version}/rust-fs-erofs-#{version}-linux-x86_64.tar.gz"
-      sha256 "8aa9d64c76f57d6a20bfffa216b10b59789c2de5320c5af3a9edabc31751ff6a"
+      sha256 "b4e789f5cfb37a968118329c763a4002dbfbaa73fe6616bfa4ce271410efd634"
     end
   end
 
