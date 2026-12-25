@@ -5,20 +5,20 @@
 class RustFsBtrfs < Formula
   desc "Pure-Rust Btrfs filesystem tools"
   homepage "https://github.com/antimatter-studios/rust-fs-btrfs"
-  version "0.12.0"
+  version "0.13.0"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/antimatter-studios/rust-fs-btrfs/releases/download/v#{version}/rust-fs-btrfs-#{version}-darwin-arm64.tar.gz"
-      sha256 "f2404bcaaa706b41f4aaf3f6e354cbe064baa5c656edcb3f6bc671cd9a9499f2"
+      sha256 "14c1daf2916d6a05b907f0a825147ffb38d510eba3f13e3e22507615dc37ae5b"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/antimatter-studios/rust-fs-btrfs/releases/download/v#{version}/rust-fs-btrfs-#{version}-linux-x86_64.tar.gz"
-      sha256 "5118e66fead1b506e70e65305707f888e3d5a913a9d7a59e40affaa78360a9a9"
+      sha256 "6c29b1a034832563e69e49bc909acd5ca4a7e2631593c03750e22cafdd5998fe"
     end
   end
 
