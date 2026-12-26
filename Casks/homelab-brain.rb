@@ -7,8 +7,8 @@
 # Built from the agent-tv repository's desktop/ folder, signed with the christhomas
 # Developer ID and notarized on every release. Apple Silicon only.
 cask "homelab-brain" do
-  version "0.3.10"
-  sha256 "c3518369a34e4aabf66f35854e24d2be24a6b3cfe695e51235dac369e24ab893"
+  version "0.3.1916"
+  sha256 "d464c5c9ac0aa5ac16ff039ad8285091296a1a2f38f09f786d9b73a4793cd335"
 
   url "https://github.com/antimatter-studios/homebrew-tap/releases/download/homelab-brain-v#{version}/HomelabBrain-#{version}-darwin-arm64.zip"
   name "Homelab Brain"
