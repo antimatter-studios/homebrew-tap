@@ -5,20 +5,20 @@
 class RustFsExt4 < Formula
   desc "Pure-Rust ext4 filesystem tools"
   homepage "https://github.com/antimatter-studios/rust-fs-ext4"
-  version "0.10.0"
+  version "0.11.0"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/antimatter-studios/rust-fs-ext4/releases/download/v#{version}/rust-fs-ext4-#{version}-darwin-arm64.tar.gz"
-      sha256 "dbdd64be5591fe5f599a3163763bbc42532dec496b9d7060addf1de2e383c970"
+      sha256 "2fb1d618dfd19302cee4c3bdd0f6c4182a68795a820da3f39af8c12ea8142139"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/antimatter-studios/rust-fs-ext4/releases/download/v#{version}/rust-fs-ext4-#{version}-linux-x86_64.tar.gz"
-      sha256 "6d15e3e9bd704542c75d580318ee10068dbbefd067b6cfbdb393138db6bf6790"
+      sha256 "80121383399254f5ad300b79268da438a97f73abeb3f3e058ba0ef24f7105214"
     end
   end
 
